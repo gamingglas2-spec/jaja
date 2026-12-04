@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angkutan Kontainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ FITUR 1: LOGIN ============ -->
+<section id="halamanLogin" class="login-wrap">
+  <form id="formLogin" class="card login-card" novalidate>
+    <div class="logo">🚛</div>
+    <h1>Angkutan Kontainer</h1>
+    <p class="muted">Login Petugas</p>
+    <label for="username">Username</label>
+    <input type="text" id="username" autocomplete="username" placeholder="Masukkan username">
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" placeholder="Masukkan password">
+    <p class="error" id="errLogin"></p>
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+</section>
+
+<!-- ============ APLIKASI ============ -->
+<div id="app" class="hidden">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-logo">🚛</span>
+      <div><strong>Angkutan Kontainer</strong><small id="infoUser"></small></div>
+    </div>
+    <nav class="side-nav">
+      <button data-menu="dashboard" class="active"><span>📊</span>Dashboard</button>
+      <button data-menu="input"><span>📥</span>Input Barang</button>
+      <button data-menu="output"><span>📤</span>Output Barang</button>
+      <button data-menu="history"><span>📜</span>History</button>
+    </nav>
+    <button id="btnLogout" class="btn-logout"><span>🚪</span>Logout</button>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="content">
+  <header class="topbar">
+    <button id="btnMenu" class="hamburger" aria-label="Menu">☰</button>
+    <strong>🚛 Angkutan Kontainer</strong>
+  </header>
+
+  <main class="container">
+
+    <!-- FITUR 2: DASHBOARD -->
+    <section id="menu-dashboard" class="menu active">
+      <h2>Dashboard</h2>
+      <div class="grid">
+        <div class="stat masuk"><span id="totMasuk">0</span><small>Total Kontainer Masuk</small></div>
+        <div class="stat keluar"><span id="totKeluar">0</span><small>Total Kontainer Keluar</small></div>
+        <div class="stat stok"><span id="totStok">0</span><small>Stok di Depo</small></div>
+        <div class="stat total"><span id="totTransaksi">0</span><small>Total Transaksi</small></div>
+      </div>
+      <div class="card">
+        <h3>Kontainer Masuk &amp; Keluar per Bulan</h3>
+        <div class="legend"><span class="dot masuk"></span>Masuk <span class="dot keluar"></span>Keluar <small class="muted">(6 bulan terakhir)</small></div>
+        <div id="chartBulanan"><p class="muted center">Memuat grafik...</p></div>
+      </div>
+      <div class="card">
+        <h3>Ringkasan Status</h3>
+        <p>Status Kontainer: <b id="statusKontainer">-</b></p>
+        <button class="btn btn-secondary" id="btnRefresh">🔄 Refresh Data</button>
+      </div>
+    </section>
+
+    <!-- FITUR 3: INPUT BARANG -->
+    <section id="menu-input" class="menu">
+      <h2>Input Barang (Masuk)</h2>
+      <form id="formMasuk" class="card" novalidate>
+        <label for="mNo">No. Kontainer</label>
+        <input type="text" id="mNo" placeholder="Contoh: MSKU1234567" maxlength="11">
+        <label for="mTruk">No. Polisi Truk</label>
+        <input type="text" id="mTruk" placeholder="Contoh: DA 1234 AB">
+        <label for="mBarang">Nama Barang</label>
+        <input type="text" id="mBarang" placeholder="Nama barang / muatan">
+        <label for="mJumlah">Jumlah</label>
+        <input type="number" id="mJumlah" min="1" inputmode="numeric" placeholder="0">
+        <label for="mSegel">No. Segel</label>
+        <input type="text" id="mSegel" placeholder="Nomor segel">
+        <label for="mFoto">Foto Bukti (Barang / Segel)</label>
+        <input type="file" id="mFoto" accept="image/*" capture="environment">
+        <img id="prevMasuk" class="preview hidden" alt="Preview">
+        <p class="error" id="errMasuk"></p>
+        <button type="submit" class="btn btn-primary">Simpan Data Masuk</button>
+      </form>
+    </section>
+
+    <!-- FITUR 4: OUTPUT BARANG -->
+    <section id="menu-output" class="menu">
+      <h2>Output Barang (Keluar)</h2>
+      <form id="formKeluar" class="card" novalidate>
+        <label for="kNo">Pilih Kontainer (yang ada di depo)</label>
+        <select id="kNo"><option value="">Memuat data...</option></select>
+        <small class="muted">No. truk, jumlah, dan segel terisi otomatis dari data masuk.</small>
+        <label for="kTruk">No. Polisi Truk</label>
+        <input type="text" id="kTruk" placeholder="Contoh: DA 1234 AB">
+        <label for="kTujuan">Tujuan</label>
+        <input type="text" id="kTujuan" placeholder="Kota / tempat tujuan">
+        <label for="kJumlah">Jumlah</label>
+        <input type="number" id="kJumlah" min="1" inputmode="numeric" placeholder="0">
+        <label for="kSegel">No. Segel</label>
+        <input type="text" id="kSegel" placeholder="Nomor segel">
+        <label for="kFoto">Foto Bukti (Barang / Segel)</label>
+        <input type="file" id="kFoto" accept="image/*" capture="environment">
+        <img id="prevKeluar" class="preview hidden" alt="Preview">
+        <p class="error" id="errKeluar"></p>
+        <button type="submit" class="btn btn-primary">Simpan Data Keluar</button>
+      </form>
+    </section>
+
+    <!-- FITUR 5: HISTORY -->
+    <section id="menu-history" class="menu">
+      <h2>History Input &amp; Output</h2>
+      <div class="filter">
+        <button class="chip active" data-filter="semua">Semua</button>
+        <button class="chip" data-filter="Masuk">Masuk</button>
+        <button class="chip" data-filter="Keluar">Keluar</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tanggal</th><th>Jenis</th><th>No. Kontainer</th><th>Truk</th><th>Barang/Tujuan</th><th>Jml</th><th>Segel</th><th>Foto</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="isiHistory"><tr><td colspan="9" class="center">Memuat...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  </div>
+</div>
+
+<div id="loading" class="loading hidden"><div class="spinner"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

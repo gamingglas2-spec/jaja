@@ -1,0 +1,116 @@
+:root{--biru:#1d4ed8;--biru-tua:#1e3a8a;--hijau:#16a34a;--merah:#dc2626;--oranye:#ea580c;--abu:#f1f5f9;--teks:#0f172a;--garis:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--abu);color:var(--teks);font-size:16px;line-height:1.4;}
+.hidden{display:none!important}
+.muted{color:#64748b}
+.center{text-align:center}
+
+/* Login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,var(--biru-tua),var(--biru))}
+.login-card{width:100%;max-width:400px;text-align:center}
+.logo{font-size:56px}
+.login-card h1{font-size:22px;margin:4px 0}
+.login-card label{text-align:left}
+
+/* Layout (sidebar) */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:250px;background:var(--biru-tua);color:#fff;display:flex;flex-direction:column;padding:16px 12px;z-index:30;transition:transform .3s}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 8px 20px;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:12px}
+.brand-logo{font-size:34px}
+.brand small{display:block;opacity:.8;font-size:12px;margin-top:2px}
+.side-nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.side-nav button,.btn-logout{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 14px;border:none;border-radius:10px;background:none;color:#dbeafe;font-size:16px;text-align:left;cursor:pointer}
+.side-nav button span,.btn-logout span{font-size:20px}
+.side-nav button:hover,.btn-logout:hover{background:rgba(255,255,255,.12)}
+.side-nav button.active{background:#fff;color:var(--biru-tua);font-weight:700}
+.btn-logout{background:var(--merah);color:#fff;font-weight:700}
+.btn-logout:hover{background:#b91c1c}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.content{margin-left:250px}
+.topbar{display:none}
+.container{max-width:900px;margin:0 auto;padding:20px}
+.menu{display:none}
+.menu.active{display:block}
+h2{margin-bottom:12px;font-size:20px}
+h3{margin-bottom:8px}
+
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:16px}
+
+/* Form (touch friendly) */
+label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+input,select{width:100%;min-height:48px;padding:12px;border:1.5px solid var(--garis);border-radius:10px;font-size:16px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--biru);box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+input.salah{border-color:var(--merah)}
+.error{color:var(--merah);font-size:14px;margin-top:8px;min-height:18px;text-align:left}
+.preview{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:10px}
+
+.btn{width:100%;min-height:48px;padding:12px 16px;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--biru);color:#fff}
+.btn-secondary{background:#e2e8f0;color:var(--teks)}
+.btn-danger{background:var(--merah);color:#fff}
+.btn-small{width:auto;min-height:44px;margin:0;padding:8px 14px}
+
+/* Dashboard */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.stat{border-radius:14px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:4px}
+.stat span{font-size:32px;font-weight:800}
+.stat small{font-size:13px;opacity:.95}
+.stat.masuk{background:var(--hijau)}
+.stat.keluar{background:var(--oranye)}
+.stat.stok{background:var(--biru)}
+.stat.total{background:#7c3aed}
+
+/* History */
+.filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.chip{min-height:44px;padding:8px 18px;border-radius:22px;border:1.5px solid var(--garis);background:#fff;font-size:15px;cursor:pointer}
+.chip.active{background:var(--biru);color:#fff;border-color:var(--biru)}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+th{background:#e2e8f0}
+.badge{padding:3px 10px;border-radius:12px;color:#fff;font-size:12px;font-weight:700}
+.badge.Masuk{background:var(--hijau)}
+.badge.Keluar{background:var(--oranye)}
+td a{color:var(--biru);font-weight:600}
+
+/* Loading & toast */
+.loading{position:fixed;inset:0;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;z-index:50}
+.spinner{width:48px;height:48px;border:5px solid #cbd5e1;border-top-color:var(--biru);border-radius:50%;animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:12px 20px;border-radius:24px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* HP / layar kecil: sidebar jadi menu geser */
+@media(max-width:800px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.buka{transform:translateX(0)}
+  .overlay.buka{display:block}
+  .content{margin-left:0}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;background:var(--biru);color:#fff;padding:8px 16px}
+  .hamburger{width:48px;height:48px;border:none;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+  .container{padding:16px}
+}
+
+/* Select */
+select{width:100%;min-height:48px;padding:12px;border:1.5px solid var(--garis);border-radius:10px;font-size:16px;background:#fff}
+select.salah{border-color:var(--merah)}
+
+/* Grafik dashboard */
+.legend{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.masuk{background:var(--hijau)}
+.dot.keluar{background:var(--oranye);margin-left:8px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:24px;border-bottom:2px solid var(--garis)}
+.chart-col{flex:1;min-width:0;display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.bar{width:40%;max-width:30px;min-height:2px;border-radius:6px 6px 0 0;position:relative}
+.bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700}
+.bar.masuk{background:var(--hijau)}
+.bar.keluar{background:var(--oranye)}
+.chart-labels{display:flex;gap:6px;margin-top:6px}
+.chart-labels span{flex:1;text-align:center;font-size:12px;color:#64748b}
+
+/* Tombol hapus */
+.btn-hapus{min-height:40px;padding:6px 12px;border:none;border-radius:8px;background:var(--merah);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
